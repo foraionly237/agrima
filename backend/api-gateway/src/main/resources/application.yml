@@ -14,7 +14,7 @@ spring:
         - id: user-service
           uri: http://127.0.0.1:8082
           predicates:
-            - Path=/api/users/**
+            - Path=/api/users/**, /api/admin/**
         - id: product-service
           uri: http://127.0.0.1:8081
           predicates:

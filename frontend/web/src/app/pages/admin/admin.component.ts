@@ -6,7 +6,7 @@ import { AdminStatisticsComponent } from '../../components/admin-statistics/admi
 import { AdminEditProfilComponent } from '../../components/admin-edit-profil/admin-edit-profil.component';
 import { AdminCandidaturesComponent } from '../../components/admin-candidatures/admin-candidatures.component';
 
-type RoleGestion = 'ROLE_CONSOMMATEUR' | 'ROLE_PRODUCTEUR' | 'ROLE_LIVREUR' | 'ROLE_MODERATEUR';
+type RoleGestion = 'ROLE_CONSOMMATEUR' | 'ROLE_PRODUCTEUR' | 'ROLE_LIVREUR' | 'ROLE_MODERATEUR' | 'ROLE_ADMIN';
 type StatutGestion = 'Actif' | 'En attente' | 'Suspendu';
 
 @Component({
@@ -782,7 +782,8 @@ export class AdminComponent implements OnInit {
       ROLE_CONSOMMATEUR: 'Consommateur',
       ROLE_PRODUCTEUR: 'Producteur',
       ROLE_LIVREUR: 'Livreur',
-      ROLE_MODERATEUR: 'Modérateur'
+      ROLE_MODERATEUR: 'Modérateur',
+      ROLE_ADMIN: 'Administrateur'
     };
     return labels[role] || role;
   }
