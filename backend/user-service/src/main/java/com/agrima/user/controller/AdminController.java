@@ -17,6 +17,7 @@ import java.util.List;
  * Accessible uniquement aux administrateurs
  */
 @RestController
+@CrossOrigin(origins = "*")
 @RequestMapping("/api/admin")
 @RequiredArgsConstructor
 @PreAuthorize("hasRole('ADMIN')")

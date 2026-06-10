@@ -18,6 +18,7 @@ import java.util.stream.Collectors;
  * Gère le CRUD complet sur /api/users.
  */
 @RestController
+@CrossOrigin(origins = "*")
 @RequiredArgsConstructor
 public class UserController {
 

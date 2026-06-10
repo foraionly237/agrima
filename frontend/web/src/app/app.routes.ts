@@ -15,6 +15,7 @@ import { VendezAvecNousComponent } from './pages/vendez-avec-nous/vendez-avec-no
 import { FavorisComponent } from './pages/favoris/favoris.component';
 import { PaiementComponent } from './pages/paiement/paiement.component';
 import { ProduitsVendeurComponent } from './pages/produits-vendeur/produits-vendeur.component';
+import { AuthGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   { path: '', component: AccueilComponent },
@@ -25,10 +26,29 @@ export const routes: Routes = [
   { path: 'commande', component: CommandeComponent },
   { path: 'connexion', component: ConnexionComponent },
   { path: 'inscription', component: ConnexionComponent },
-  { path: 'profil', component: ProfilComponent },
-  { path: 'admin', component: AdminComponent },
-  { path: 'producteur', component: ProducteurComponent },
-  { path: 'livreur', component: LivreurComponent },
+  {
+    path: 'profil',
+    component: ProfilComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'admin',
+    component: AdminComponent,
+    canActivate: [AuthGuard],
+    data: { roles: ['ROLE_ADMIN', 'ROLE_MODERATEUR'] }
+  },
+  {
+    path: 'producteur',
+    component: ProducteurComponent,
+    canActivate: [AuthGuard],
+    data: { roles: ['ROLE_PRODUCTEUR', 'ROLE_ADMIN'] }
+  },
+  {
+    path: 'livreur',
+    component: LivreurComponent,
+    canActivate: [AuthGuard],
+    data: { roles: ['ROLE_LIVREUR', 'ROLE_ADMIN'] }
+  },
   { path: 'suivi-commande', component: SuiviCommandeComponent },
   { path: 'app', component: AppDetailsComponent },
   { path: 'vendez-avec-nous', component: VendezAvecNousComponent },

@@ -19,6 +19,7 @@ import java.time.LocalDateTime;
 import java.util.Map;
 
 @RestController
+@CrossOrigin(origins = "*")
 @RequestMapping("/api/auth")
 public class AuthController {
     private final UserRepository repository;
